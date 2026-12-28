@@ -1,51 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shein Soe | Cybersecurity portfolio</title>
-<style>
-:root{color-scheme:light;--bg:#f3f6f8;--ink:#14283a;--muted:#506476;--line:#c5d1da;--accent:#0b6e75}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d29;--ink:#e4edf3;--muted:#9db1c1;--line:#2b4254;--accent:#5cc8cc}}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
-main{max-width:44rem;margin:auto;padding:3rem 1.25rem}
-h1{font:700 2.6rem/1.1 Georgia,serif;margin:0 0 .5rem}
-h2{font:700 1.4rem Georgia,serif;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2.5rem}
-h3{font-size:1.05rem;margin:1.5rem 0 .25rem}
-p{margin:.4rem 0}
-.muted{color:var(--muted)}
-a{color:var(--accent)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shein Soe — Cybersecurity MSc graduate seeking an opportunity to begin a career in cybersecurity and IT.">
+  <title>Shein Soe | Cybersecurity & IT</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0d1b2d;
+      --text: #edf5ff;
+      --muted: #a7b7cc;
+      --accent: #54e1c1;
+      --accent2: #77aaff;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at top right, #142b48 0, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--line);
+    }
+    .logo { font-weight: 800; letter-spacing: .08em; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; gap: 24px; color: var(--muted); font-size: .95rem; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      min-height: 78vh; display: grid; grid-template-columns: 1.25fr .75fr;
+      gap: 50px; align-items: center; padding: 80px 0;
+    }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .82rem; font-weight: 700; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: 1.04; margin: 18px 0; letter-spacing: -.04em; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.18rem; max-width: 650px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { padding: 12px 20px; border-radius: 9px; font-weight: 700; border: 1px solid var(--line); }
+    .btn.primary { background: var(--accent); color: #062019; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); transition: .2s; }
+    .terminal {
+      background: rgba(13,27,45,.85); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px; box-shadow: 0 25px 80px rgba(0,0,0,.28);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #c8d9ed;
+    }
+    .terminal-top { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+    .prompt { color: var(--accent); }
+    .code-line { margin: 10px 0; overflow-wrap: anywhere; }
+    .code-comment { color: #8298b2; }
+    section { padding: 75px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 22px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-bottom: 30px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .card h3 { margin-top: 0; }
+    .card p, .card li { color: var(--muted); }
+    .tag { display: inline-block; color: var(--accent); background: rgba(84,225,193,.09); border: 1px solid rgba(84,225,193,.2); border-radius: 100px; padding: 5px 10px; font-size: .8rem; margin: 4px 5px 4px 0; }
+    .education { border-left: 2px solid var(--accent); padding: 5px 0 5px 22px; }
+    .education strong { display: block; font-size: 1.15rem; }
+    .education span { color: var(--muted); }
+    .contact-panel { background: linear-gradient(120deg, rgba(84,225,193,.12), rgba(119,170,255,.1)); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      nav { gap: 12px; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 60px 0; }
+      .cards { grid-template-columns: 1fr; }
+      header { align-items: flex-start; gap: 16px; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>Shein Soe</h1>
-<p>Aspiring [junior SOC analyst] based in [city]. I’m building practical skills in [network security and log analysis].</p>
-<p><a href="mailto:you@example.com">Email me</a> &nbsp; <a href="https://github.com/your-username">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/your-name">LinkedIn</a></p>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#home">SHEIN SOE<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#career">Career goal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-<h2>Projects</h2>
-<h3>[Home security lab]</h3>
-<p>[What you set up, the tools you used, what you found and what you learned.]</p>
-<p><a href="https://github.com/your-username/project-one">Read the write-up</a></p>
-<h3>[Log analysis exercise]</h3>
-<p>[The problem, how you investigated it and the result.]</p>
-<p><a href="https://github.com/your-username/project-two">Read the write-up</a></p>
+    <main>
+      <section class="hero" id="home" style="border-top:0">
+        <div>
+          <div class="eyebrow">Cybersecurity • IT • Continuous learning</div>
+          <h1>Curious mind.<br><span>Secure future.</span></h1>
+          <p class="lead">
+            Hello, I’m Shein Soe — a Cybersecurity MSc graduate building the next chapter
+            of my career in technology. I’m eager to turn my academic knowledge,
+            problem-solving mindset and commitment to learning into practical IT and
+            cybersecurity experience.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="#career">Explore my career goal</a>
+            <a class="btn" href="#about">Get to know me</a>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Decorative cybersecurity code panel">
+          <div class="terminal-top">~/shein-soe/profile — terminal</div>
+          <div class="code-line"><span class="prompt">$</span> whoami</div>
+          <div class="code-line">Cybersecurity MSc Graduate</div>
+          <div class="code-line"><span class="prompt">$</span> mission</div>
+          <div class="code-line">Learn. Protect. Investigate. Improve.</div>
+          <div class="code-line"><span class="prompt">$</span> focus --next</div>
+          <div class="code-line">IT Support | IT Operations | Junior Cybersecurity</div>
+          <div class="code-line code-comment">// Always learning. Ready for the next challenge.</div>
+        </div>
+      </section>
 
-<h2>Skills and certifications</h2>
-<ul>
-<li>[Networking basics: TCP/IP, DNS]</li>
-<li>[Linux command line]</li>
-<li>[Certification name] <span class="muted">(in progress)</span></li>
-</ul>
+      <section id="about">
+        <div class="eyebrow">A little about me</div>
+        <h2>Changing direction. Bringing dedication.</h2>
+        <p class="section-intro">
+          My professional background has taught me the value of teamwork, clear
+          communication, staying calm under pressure and getting the details right.
+          Alongside that experience, I pursued a postgraduate degree in cybersecurity
+          to move into the technology sector. I’m now looking for an opportunity to
+          learn from experienced professionals and contribute to a real IT team.
+        </p>
+      </section>
 
-<h2>Education</h2>
-<p>[Course or degree], [school], [years]</p>
+      <section id="education">
+        <div class="eyebrow">Education</div>
+        <h2>Building a strong technical foundation</h2>
+        <div class="education">
+          <strong>MSc Cybersecurity</strong>
+          <span>Graduated February 2024</span>
+          <p>Postgraduate study focused on cybersecurity concepts, security practices
+          and the technical foundations needed to help protect digital systems.</p>
+        </div>
+      </section>
 
-<h2>Background</h2>
-<p>[Your work experience and what carries over to security, such as following procedures, staying calm and explaining things clearly.]</p>
+      <section id="skills">
+        <div class="eyebrow">Technical interests</div>
+        <h2>Learning, exploring, practising</h2>
+        <p class="section-intro">These are areas I’ve studied or am developing. I’m keen to keep improving through hands-on work and real-world challenges.</p>
+        <div>
+          <span class="tag">Cybersecurity fundamentals</span>
+          <span class="tag">Networking</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">HTML &amp; CSS</span>
+          <span class="tag">Security frameworks</span>
+          <span class="tag">Problem solving</span>
+          <span class="tag">Continuous learning</span>
+        </div>
+      </section>
 
-<h2>Interests</h2>
-<p>[Two or three interests in one or two sentences.]</p>
-</main>
+      <section id="career">
+        <div class="eyebrow">What I’m looking for</div>
+        <h2>My next opportunity in IT &amp; cybersecurity</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>IT Support</h3>
+            <p>Help users solve technical problems, support devices and applications, and build practical troubleshooting experience.</p>
+          </article>
+          <article class="card">
+            <h3>IT Operations</h3>
+            <p>Learn how organisations maintain reliable systems, monitor services and keep their technology running smoothly.</p>
+          </article>
+          <article class="card">
+            <h3>Junior Cybersecurity</h3>
+            <p>Contribute to security monitoring, investigation, risk awareness and the protection of systems and information.</p>
+          </article>
+        </div>
+        <p class="section-intro" style="margin-top:25px">I’m open to entry-level opportunities, graduate roles and positions where curiosity, commitment and a willingness to learn are valued.</p>
+      </section>
+
+      <section id="contact">
+        <div class="contact-panel">
+          <div class="eyebrow">Let’s connect</div>
+          <h2>Ready for the next challenge.</h2>
+          <p class="section-intro">If you’re recruiting for an entry-level IT or cybersecurity role, or would like to connect with someone making a career transition into tech, I’d be pleased to hear from you.</p>
+          <!-- Replace the example email below with your real contact address -->
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+          <!-- Add your LinkedIn profile URL in place of # -->
+          <a class="btn" href="#" aria-label="LinkedIn profile (add your link)">LinkedIn (add profile link)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year">2026</span> Shein Soe · Personal portfolio</p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
